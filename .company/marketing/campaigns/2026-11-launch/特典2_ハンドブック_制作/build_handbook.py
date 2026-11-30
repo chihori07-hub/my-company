@@ -55,7 +55,7 @@ def tb(slide, top, left, width, paras, size, lh=1.9, align=PP_ALIGN.LEFT, space_
        height=None, anchor=MSO_ANCHOR.TOP, spc=0):
     """paras: list of paragraphs; paragraph = list of (text, family, color, bold, italic)"""
     n = sum(nlines("".join(r[0] for r in p), size + spc, width) for p in paras)
-    h = height or int(n * size * lh * 1.12 + max(0, len(paras) - 1) * space_after + size * 0.4)
+    h = height or int(n * size * lh * 1.45 + max(0, len(paras) - 1) * space_after + size * 0.4)
     box = slide.shapes.add_textbox(Emu(int(left * PX)), Emu(int(top * PX)), Emu(int(width * PX)), Emu(int(h * PX)))
     tf = box.text_frame; tf.word_wrap = True
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
@@ -71,7 +71,7 @@ def tb(slide, top, left, width, paras, size, lh=1.9, align=PP_ALIGN.LEFT, space_
 
 def tb_h(paras, size, width, lh=1.9, space_after=0, spc=0):
     n = sum(nlines("".join(r[0] for r in p), size + spc, width) for p in paras)
-    return int(n * size * lh * 1.12 + max(0, len(paras) - 1) * space_after + size * 0.4)
+    return int(n * size * lh * 1.45 + max(0, len(paras) - 1) * space_after + size * 0.4)
 
 def shp(slide, kind, top, left, w, h, fill=None, line=None, lw=0):
     s = slide.shapes.add_shape(kind, Emu(int(left * PX)), Emu(int(top * PX)), Emu(int(w * PX)), Emu(int(h * PX)))
@@ -189,8 +189,8 @@ def header(s, text):
 def title(s, text, top=230, size=56, sub=None):
     t = wrap(text, size, CW, spc=4)
     n = sum(nlines(x, size + 4, CW, k=0.9) for x in t.split("\n"))
-    h = int(n * size * 1.95)
-    tb(s, top, ML, CW, L(t, HEAD), size, lh=1.55, height=h, spc=4)
+    h = int(n * size * 1.6)
+    tb(s, top, ML, CW, L(t, HEAD), size, lh=1.05, height=h, spc=4)
     y = top + h
     if sub:
         y = tb(s, y + 6, ML, CW, [[R(sub, GOLD, SERIF, italic=True)]], 30, lh=1.3)
@@ -200,18 +200,18 @@ def title(s, text, top=230, size=56, sub=None):
 # ---------- content block builders (each returns height; draw(s, y) draws) ----------
 def para_block(lines, size=34, align=PP_ALIGN.LEFT, width=CW, left=ML, color=INK):
     paras = [rich(l, color) for l in lines]
-    h = tb_h(paras, size, width, lh=1.95, space_after=22)
-    return h, lambda s, y: tb(s, y, left, width, paras, size, lh=1.95, align=align, space_after=22)
+    h = tb_h(paras, size, width, lh=1.2, space_after=22)
+    return h, lambda s, y: tb(s, y, left, width, paras, size, lh=1.2, align=align, space_after=22)
 
 def key_block(text):
     inner = CW - 160
     paras = [[R(text, HEAD, SERIF)]]
-    th = tb_h(paras, 36, inner, lh=1.9)
+    th = tb_h(paras, 36, inner, lh=1.2)
     h = 70 + 40 + th + 60
     def draw(s, y):
         shp(s, MSO_SHAPE.RECTANGLE, y, ML + 20, CW - 40, h, fill=WHITE, line=BEIGE, lw=2)
         tb(s, y + 36, ML, CW, [[R("- Message -", GOLD, SERIF, italic=True)]], 24, lh=1.2, align=PP_ALIGN.CENTER)
-        tb(s, y + 100, ML + 80, inner, paras, 36, lh=1.9, align=PP_ALIGN.CENTER)
+        tb(s, y + 100, ML + 80, inner, paras, 36, lh=1.2, align=PP_ALIGN.CENTER)
     return h, draw
 
 def card_block(label, lines, border=NAVY, bullets=False):
@@ -222,13 +222,13 @@ def card_block(label, lines, border=NAVY, bullets=False):
             paras.append([R("・", NAVY, SANS, True)] + rich(l[1:]))
         else:
             paras.append(rich(l))
-    th = tb_h(paras, 30, inner, lh=1.7, space_after=12)
+    th = tb_h(paras, 30, inner, lh=1.15, space_after=12)
     h = 50 + 56 + th + 36
     def draw(s, y):
         shp(s, MSO_SHAPE.RECTANGLE, y, ML, CW, h, fill=WHITE, line=border, lw=2)
         tb(s, y + 36, ML + 60, inner, [[R(label, NAVY if border == NAVY else GOLD, SERIF, True)]], 30, lh=1.2, spc=2)
         hline(s, y + 82, ML + 60, 50, border, 2)
-        tb(s, y + 106, ML + 60, inner, paras, 30, lh=1.7, space_after=12)
+        tb(s, y + 106, ML + 60, inner, paras, 30, lh=1.15, space_after=12)
     return h, draw
 
 def num_rows_block(items, boxed_each=True, numsize=60):
@@ -239,7 +239,7 @@ def num_rows_block(items, boxed_each=True, numsize=60):
         paras = []
         if ttl: paras.append([R(ttl, HEAD, SERIF, True)])
         if txt: paras.append(rich(txt))
-        th = tb_h(paras, 30, inner, lh=1.6, space_after=6) if paras else 0
+        th = tb_h(paras, 30, inner, lh=1.1, space_after=6) if paras else 0
         rows.append((num, paras, max(th, numsize * 1.2) + 56))
     gap = 16
     h = sum(r[2] for r in rows) + gap * (len(rows) - 1)
@@ -247,13 +247,13 @@ def num_rows_block(items, boxed_each=True, numsize=60):
         for num, paras, rh in rows:
             shp(s, MSO_SHAPE.RECTANGLE, y, ML, CW, rh, fill=WHITE, line=NAVY, lw=2)
             tb(s, y + 26, ML + 36, 140, [[R(num, GOLD, SERIF)]], numsize if len(num) <= 2 else int(numsize * 0.8), lh=1.0)
-            tb(s, y + 28, ML + 170, inner, paras, 30, lh=1.6, space_after=6)
+            tb(s, y + 28, ML + 170, inner, paras, 30, lh=1.1, space_after=6)
             y += rh + gap
     return h, draw
 
 def check_block(items, note):
     inner = CW - 170
-    rows = [(it, tb_h([rich(it)], 32, inner, lh=1.6)) for it in items]
+    rows = [(it, tb_h([rich(it)], 32, inner, lh=1.1)) for it in items]
     h = 70 + sum(r[1] + 24 for r in rows) + 30
     nh, ndraw = para_block([note], size=32)
     def draw(s, y):
@@ -261,7 +261,7 @@ def check_block(items, note):
         yy = y + 60
         for it, rh in rows:
             shp(s, MSO_SHAPE.RECTANGLE, yy + 8, ML + 60, 34, 34, fill=WHITE, line=NAVY, lw=2)
-            tb(s, yy, ML + 120, inner, [rich(it)], 32, lh=1.6)
+            tb(s, yy, ML + 120, inner, [rich(it)], 32, lh=1.1)
             yy += rh + 24
         ndraw(s, y + h + 40)
     return h + 40 + nh, draw
@@ -292,7 +292,7 @@ for pg in pages:
         shp(s, MSO_SHAPE.RECTANGLE, 300, 120, W - 240, 1180, fill=BG, line=BEIGE, lw=3)
         tb(s, 140, 0, W, [[R("HANDBOOK", PALE, SERIF)]], 30, lh=1.2, align=PP_ALIGN.CENTER, spc=8)
         tb(s, 430, 0, W, [[R("誰かのための毎日から、自分のための人生へ", NAVY, SERIF)]], 30, lh=1.3, align=PP_ALIGN.CENTER, spc=2)
-        tb(s, 590, 0, W, [[R("自分の一番の", HEAD, SERIF)], [R("味方になる", HEAD, SERIF)]], 84, lh=1.45,
+        tb(s, 590, 0, W, [[R("自分の一番の", HEAD, SERIF)], [R("味方になる", HEAD, SERIF)]], 84, lh=1.05,
            align=PP_ALIGN.CENTER, spc=6)
         hline(s, 910, (W - 80) / 2, 80, BEIGE, 3)
         tb(s, 960, 0, W, [[R("ハンドブック", HEAD, SERIF)]], 56, lh=1.3, align=PP_ALIGN.CENTER, spc=12)
@@ -310,9 +310,9 @@ for pg in pages:
         tb(s, 470, 0, W, [[R(f"{chap:02d}", WHITE, SERIF)]], 220, lh=1.1, align=PP_ALIGN.CENTER)
         hline(s, 760, (W - 80) / 2, 80, BEIGE, 3)
         t = wrap(ht, 64, CW, 4); n = sum(nlines(x, 68, CW, k=0.9) for x in t.split("\n"))
-        y = tb(s, 830, 0, W, L(t, WHITE), 64, lh=1.5, align=PP_ALIGN.CENTER, spc=4, height=int(n * 64 * 1.7))
+        y = tb(s, 830, 0, W, L(t, WHITE), 64, lh=1.05, align=PP_ALIGN.CENTER, spc=4, height=int(n * 64 * 1.6))
         y = tb(s, y + 40, 0, W, [[R(f"- {et} -", PALE, SERIF, italic=True)]], 34, lh=1.3, align=PP_ALIGN.CENTER)
-        tb(s, y + 90, 170, W - 340, [[R("\n".join(rest), WHITE, SANS)]], 34, lh=2.0, align=PP_ALIGN.CENTER)
+        tb(s, y + 90, 170, W - 340, [[R("\n".join(rest), WHITE, SANS)]], 34, lh=1.25, align=PP_ALIGN.CENTER)
         footer(s, no, dark=True)
         continue
 
@@ -335,8 +335,8 @@ for pg in pages:
         # 5つの当たり前：大きな金の数字＋見出し
         tb(s, 220, ML, 200, [[R(f"0{m5.group(1)}", GOLD, SERIF)]], 120, lh=1.1)
         t = wrap(ttl, 48, CW - 220, 3); n = sum(nlines(x, 51, CW - 220, k=0.9) for x in t.split("\n"))
-        tb(s, 236, ML + 220, CW - 220, L(t, HEAD), 48, lh=1.55, spc=3, height=int(n * 48 * 1.95))
-        y = max(236 + int(n * 48 * 1.95), 380)
+        tb(s, 236, ML + 220, CW - 220, L(t, HEAD), 48, lh=1.05, spc=3, height=int(n * 48 * 1.6))
+        y = max(236 + int(n * 48 * 1.6), 380)
         hline(s, y + 30, ML, 70, NAVY, 2)
         y += 32
 
@@ -356,12 +356,12 @@ for pg in pages:
             for num, name, pno in items:
                 if num:
                     tb(s, y, ML, 90, [[R(num, GOLD, SERIF)]], 52, lh=1.0)
-                tb(s, y + 8, ML + 100, CW - 220, [[R(name, HEAD, SERIF)]], 32, lh=1.5)
-                if pno: tb(s, y + 8, W - ML - 100, 100, [[R(f"{pno:02d}", SUB, SERIF)]], 28, lh=1.5, align=PP_ALIGN.RIGHT)
-                rh = tb_h([[R(name, HEAD, SERIF)]], 32, CW - 220, lh=1.5) + 40
+                tb(s, y + 8, ML + 100, CW - 220, [[R(name, HEAD, SERIF)]], 32, lh=1.1)
+                if pno: tb(s, y + 8, W - ML - 100, 100, [[R(f"{pno:02d}", SUB, SERIF)]], 28, lh=1.1, align=PP_ALIGN.RIGHT)
+                rh = tb_h([[R(name, HEAD, SERIF)]], 32, CW - 220, lh=1.1) + 40
                 hline(s, y + rh - 14, ML, CW, LINE, 1)
                 y += rh + 14
-        th = sum(tb_h([[R(n_, HEAD, SERIF)]], 32, CW - 220, lh=1.5) + 54 for _, n_, _ in items)
+        th = sum(tb_h([[R(n_, HEAD, SERIF)]], 32, CW - 220, lh=1.1) + 54 for _, n_, _ in items)
         blocks.append((th, draw_toc))
     elif m5:
         k = rest.index("**その奥で**")
@@ -407,14 +407,14 @@ for pg in pages:
             yy = y + 40
             for it in info:
                 shp(s, MSO_SHAPE.DIAMOND, yy + 18, ML + 60, 16, 16, fill=GOLD)
-                tb(s, yy, ML + 100, CW - 160, [rich(it)], 32, lh=1.5); yy += 70
+                tb(s, yy, ML + 100, CW - 160, [rich(it)], 32, lh=1.1); yy += 70
         blocks.append((70 + len(info) * 70, draw_info))
         blocks.append(para_block(body[:1], size=32))
         ap = apply_.replace("**お申し込み**：", "")
         def draw_apply(s, y, ap=ap):
             shp(s, MSO_SHAPE.RECTANGLE, y, ML, CW, 200, fill=NAVY)
             tb(s, y + 40, ML, CW, [[R("お申し込み", PALE, SERIF, True)]], 28, lh=1.2, align=PP_ALIGN.CENTER, spc=4)
-            tb(s, y + 95, ML + 40, CW - 80, [[R(ap, WHITE, SANS)]], 30, lh=1.6, align=PP_ALIGN.CENTER)
+            tb(s, y + 95, ML + 40, CW - 80, [[R(ap, WHITE, SANS)]], 30, lh=1.1, align=PP_ALIGN.CENTER)
         blocks.append((200, draw_apply))
         blocks.append(para_block(body[1:] + ["東山知帆里"], size=32, align=PP_ALIGN.CENTER, color=HEAD))
     elif no == 3:
