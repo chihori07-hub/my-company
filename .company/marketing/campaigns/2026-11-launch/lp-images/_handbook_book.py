@@ -1,6 +1,6 @@
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-SRC='/tmp/claude-0/-home-user-my-company/1c98998d-01e4-5d55-ae91-879c8f82501a/images/85.webp'
+SRC='/tmp/claude-0/-home-user-my-company/1c98998d-01e4-5d55-ae91-879c8f82501a/images/86.webp'
 OUT='/home/user/my-company/.company/marketing/campaigns/2026-11-launch/lp-images/LP_ハンドブック_本_1080.png'
 W,H=1080,868
 # background: soft light gradient
@@ -13,17 +13,8 @@ g.ellipse((W/2-420,H/2-330,W/2+420,H/2+330),fill=(255,255,255,120))
 #cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(80)))
 # cover crop (portrait)
 src=Image.open(SRC).convert('RGB')
-crop=src.crop((205,0,1118,1189))
-PW,PH=crop.width,round(crop.width/0.707)
-base=crop.resize((PW,PH),Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
-off=(PH-crop.height)//2
-mask=Image.new('L',crop.size,255); md=ImageDraw.Draw(mask)
-F=60
-for i in range(F):
-    v=int(255*i/F); md.line((0,i,crop.width,i),fill=v); md.line((0,crop.height-1-i,crop.width,crop.height-1-i),fill=v)
-base.paste(crop,(0,off),mask)
-cover=base
-CH=730; CW=round(cover.width*CH/cover.height)
+cover=src.crop((0,180,1080,1812))
+CH=750; CW=round(cover.width*CH/cover.height)
 cover=cover.resize((CW,CH),Image.LANCZOS).convert('RGBA')
 x0=(W-CW)//2-10; y0=(H-CH)//2-6; x1=x0+CW; y1=y0+CH
 T=22  # page thickness
