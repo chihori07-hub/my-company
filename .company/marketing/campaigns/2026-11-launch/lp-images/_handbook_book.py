@@ -13,10 +13,10 @@ g.ellipse((W/2-420,H/2-330,W/2+420,H/2+330),fill=(255,255,255,120))
 #cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(80)))
 # cover crop (portrait)
 src=Image.open(SRC).convert('RGB')
-cover=src.crop((0,180,1080,1812))
-CH=750; CW=round(cover.width*CH/cover.height)
+cover=src.crop((0,110,1080,1612))
+CH=690; CW=round(cover.width*CH/cover.height)
 cover=cover.resize((CW,CH),Image.LANCZOS).convert('RGBA')
-x0=(W-CW)//2-10; y0=(H-CH)//2-6; x1=x0+CW; y1=y0+CH
+x0=(W-CW)//2-10; y0=122; x1=x0+CW; y1=y0+CH
 T=22  # page thickness
 # shadow
 sh=Image.new('RGBA',(W,H),(0,0,0,0)); s=ImageDraw.Draw(sh)
