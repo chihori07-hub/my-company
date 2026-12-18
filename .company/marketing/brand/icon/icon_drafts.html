@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;font-family:'Cormorant Garamond',serif}
+.icon{width:1000px;height:1000px;position:relative;background:#fff;overflow:hidden}
+svg{position:absolute;inset:0}
+</style></head><body>
+
+<!-- A: monogram CT + small light -->
+<div class="icon" id="a">
+<svg viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <radialGradient id="bgA" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f2ea"/></radialGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#bgA)"/>
+  <circle cx="500" cy="500" r="380" fill="none" stroke="#c8b48a" stroke-width="3"/>
+  <circle cx="500" cy="500" r="362" fill="none" stroke="#c8b48a" stroke-width="1"/>
+  <!-- small 4-point light -->
+  <path d="M500 268 L507 298 L537 305 L507 312 L500 342 L493 312 L463 305 L493 298 Z" fill="#b39a68"/>
+  <text x="500" y="560" text-anchor="middle" font-family="Cormorant Garamond" font-weight="300" font-size="250" fill="#163256" letter-spacing="-6">C<tspan fill="#b39a68" font-style="italic" font-weight="400">T</tspan></text>
+  <line x1="420" y1="610" x2="580" y2="610" stroke="#c8b48a" stroke-width="1.5"/>
+  <text x="500" y="672" text-anchor="middle" font-family="Cormorant Garamond" font-weight="500" font-size="46" fill="#163256" letter-spacing="10">Coa-Terasu</text>
+</svg></div>
+
+<!-- B: core dot with halo lines -->
+<div class="icon" id="b">
+<svg viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e9dcc0" stop-opacity="0.9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="#ffffff"/>
+  <circle cx="500" cy="395" r="190" fill="url(#glowB)"/>
+  <g id="rays" stroke="#c8b48a" stroke-width="2" stroke-linecap="round"></g>
+  <circle cx="500" cy="395" r="26" fill="#b39a68"/>
+  <circle cx="500" cy="395" r="48" fill="none" stroke="#c8b48a" stroke-width="1.5"/>
+  <text x="500" y="690" text-anchor="middle" font-family="Cormorant Garamond" font-weight="400" font-size="104" fill="#163256" letter-spacing="4">Coa-Terasu</text>
+  <text x="500" y="760" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-weight="400" font-size="38" fill="#b39a68" letter-spacing="6">light from within</text>
+</svg></div>
+
+<!-- C: arch (terrace window) with light -->
+<div class="icon" id="c">
+<svg viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <linearGradient id="archC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ead8"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="#ffffff"/>
+  <path d="M370 600 V380 A130 130 0 0 1 630 380 V600" fill="url(#archC)" stroke="#b39a68" stroke-width="3"/>
+  <path d="M500 330 L508 368 L546 376 L508 384 L500 422 L492 384 L454 376 L492 368 Z" fill="#b39a68"/>
+  <line x1="330" y1="600" x2="670" y2="600" stroke="#b39a68" stroke-width="3"/>
+  <text x="500" y="715" text-anchor="middle" font-family="Cormorant Garamond" font-weight="400" font-size="92" fill="#163256" letter-spacing="6">Coa-Terasu</text>
+</svg></div>
+
+<script>
+const g=document.getElementById('rays');
+for(let i=0;i<24;i++){const a=i*Math.PI*2/24;const r1=72,r2=(i%2?118:150);
+ const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+ l.setAttribute('x1',500+r1*Math.cos(a));l.setAttribute('y1',395+r1*Math.sin(a));
+ l.setAttribute('x2',500+r2*Math.cos(a));l.setAttribute('y2',395+r2*Math.sin(a));g.appendChild(l);}
+</script>
+</body></html>
