@@ -17,7 +17,7 @@ top=max(0,cy-ch//2)
 cover=src.crop((0,top,sw,top+ch))
 CH=690; CW=round(cover.width*CH/cover.height)
 cover=cover.resize((CW,CH),Image.LANCZOS).convert('RGBA')
-x0=(W-CW)//2-10; y0=122; x1=x0+CW; y1=y0+CH
+x0=(W-CW)//2-10; y0=(H-(CH+8))//2-6; x1=x0+CW; y1=y0+CH  # 上下の空白をそろえる（影のぶん少し上へ）
 T=22
 sh=Image.new('RGBA',(W,H),(0,0,0,0)); s=ImageDraw.Draw(sh)
 s.rounded_rectangle((x0+16,y0+26,x1+T+18,y1+22),12,fill=(30,55,95,80))
